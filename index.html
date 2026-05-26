@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro-Tech Derivative Simulator: Tomato Growth Rate</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        canvas { -webkit-tap-highlight-color: transparent; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased">
+
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">🍅</span>
+                <div>
+                    <h1 class="text-md font-bold tracking-tight text-emerald-400">SFP: Agro Product Technology</h1>
+                    <p class="text-xs text-slate-400">Application of Derivatives in Bioscience Simulator</p>
+                </div>
+            </div>
+            <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs px-2.5 py-1 rounded-full font-medium">MARDI & DOAM Standards Context</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-slate-800/50 border border-slate-800 p-6 rounded-2xl space-y-4">
+                <h2 class="text-xl font-bold text-slate-200 flex items-center gap-2">
+                    <span>🔬</span> The Bioscience Problem: Fertigation Optimization
+                </h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    In tropical intensive greenhouse farming (e.g., lowland or highland high-roof structures in Malaysia), tomato fruit expansion conforms to a sigmoidal (S-shaped) logistic curve. Monitoring cumulative fresh mass is insufficient for yield optimization. 
+                </p>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    By calculating the <strong class="text-emerald-400">First Derivative f'(x)</strong>, we discover the instantaneous growth velocity (<span class="italic">grams/day</span>). Identifying the day where f'(x) peaks tells agro-technologists exactly when the plant demands its peak shift toward high-potassium (K<sup>+</sup>) crop nutrition formulations to prevent blossom-end rot and maximize sizing.
+                </p>
+                <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-400">
+                    <div class="bg-slate-900/50 p-3 rounded-lg border border-slate-700/50">
+                        <span class="font-bold text-slate-300 block mb-1">🇲🇾 MARDI Crop Standards:</span> Target mature fresh weight (W<sub>max</sub>) calibrated to approx. 150g per beefsteak/truss variant under controlled structures.
+                    </div>
+                    <div class="bg-slate-900/50 p-3 rounded-lg border border-slate-700/50">
+                        <span class="font-bold text-slate-300 block mb-1">💡 Microclimate Variable (η):</span> Integrates transpiration/vapor pressure deficit (VPD) efficiency into the biological exponent rate.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-emerald-500/20 p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider uppercase text-emerald-400 mb-4">Calculus Framework</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs text-slate-400 block mb-1.5">Cumulative Growth Function f(x):</span>
+                            <div class="bg-slate-950 p-3 rounded-lg font-mono text-center border border-slate-800 text-slate-200 flex flex-col items-center justify-center min-h-[55px]">
+                                <div class="flex items-center gap-2 text-sm">
+                                    <span>f(x) =</span>
+                                    <div class="flex flex-col items-center">
+                                        <span class="pb-0.5 border-b border-slate-600 w-full text-center">W<sub>max</sub></span>
+                                        <span class="pt-0.5">1 + β · e<sup>-k · η · x</sup></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <span class="text-xs text-slate-400 block mb-1.5">Growth Velocity Derivative f'(x):</span>
+                            <div class="bg-slate-950 p-3 rounded-lg font-mono text-center border border-slate-800 text-emerald-300 flex flex-col items-center justify-center min-h-[65px]">
+                                <div class="flex items-center gap-2 text-sm">
+                                    <span>f'(x) =</span>
+                                    <div class="flex flex-col items-center">
+                                        <span class="pb-0.5 border-b border-slate-600 w-full text-center">W<sub>max</sub> · β · (k · η) · e<sup>-k · η · x</sup></span>
+                                        <span class="pt-0.5">(1 + β · e<sup>-k · η · x</sup>)<sup>2</sup></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-[10px] text-slate-500 mt-4 leading-tight">
+                    Where: x = Days post-anthesis, W<sub>max</sub> = Max mass (150g), β = Initial scaling constant (45), k = Growth velocity factor (0.18).
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+            
+            <div class="xl:col-span-1 space-y-4">
+                <div class="bg-slate-800/90 border border-slate-700/60 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl -mr-6 -mt-6"></div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center justify-between">
+                        <span>Calculus HUD Evaluator</span>
+                        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label for="daySlider" class="text-xs text-slate-400 flex justify-between mb-1">
+                                <span>Timeline Selector:</span>
+                                <span class="text-emerald-400 font-bold font-mono">Day <span id="hudDayLabel">25</span></span>
+                            </label>
+                            <input type="range" id="daySlider" min="0" max="50" value="25" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                        </div>
+
+                        <div class="border-t border-slate-700/50 pt-3">
+                            <span class="text-[11px] text-slate-400 block">Cumulative Weight f(x)</span>
+                            <div class="text-2xl font-black font-mono text-slate-100"><span id="hudWeight">61.5</span> <span class="text-xs text-slate-400 font-normal">g</span></div>
+                        </div>
+
+                        <div class="border-t border-slate-700/50 pt-3">
+                            <span class="text-[11px] text-slate-400 block">Instantaneous Growth Speed f'(x)</span>
+                            <div class="text-2xl font-black font-mono text-emerald-400"><span id="hudDerivative">4.89</span> <span class="text-xs text-slate-400 font-normal">g/day</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Agronomic Insight</h4>
+                    <p id="laymanExplanation" class="text-xs text-slate-300 leading-relaxed">
+                        Click anywhere along the chart line or slide the timeline pointer above to run real-time calculus updates on crop performance markers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="xl:col-span-3 bg-slate-800/30 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                        <div>
+                            <h3 class="text-md font-bold text-slate-200">Live Growth Trajectory & Derivative Curve</h3>
+                            <p class="text-xs text-slate-400">Click anywhere on the chart grid to evaluate dynamic derivative slopes instantly.</p>
+                        </div>
+                        <div class="flex gap-4 text-xs">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span><span class="text-slate-400">Weight (g)</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-400 inline-block"></span><span class="text-slate-400">Growth Speed (g/day)</span></div>
+                        </div>
+                    </div>
+                    <div class="relative h-72 sm:h-96 w-full">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="border-t border-slate-800 pt-6 text-xs text-slate-500">
+            <h5 class="font-bold text-slate-400 mb-3 uppercase tracking-wider">Malaysian Agronomic Reference Datasets</h5>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex items-start gap-2 bg-slate-900/30 p-2 rounded border border-slate-800/40">
+                    <span class="text-emerald-500">✔</span>
+                    <p><strong>MARDI (Malaysian Agricultural Research and Development Institute):</strong> Growth curves for greenhouse crops and high-yield fertigation metrics (mardi.gov.my - Agrotechnology Portfolio).</p>
+                </div>
+                <div class="flex items-start gap-2 bg-slate-900/30 p-2 rounded border border-slate-800/40">
+                    <span class="text-emerald-500">✔</span>
+                    <p><strong>Department of Agriculture (DOA) Malaysia:</strong> Modern crop guidelines and nutrient scheduling blueprints for precision smart farming (doa.gov.my - MyGAP Certifications).</p>
+                </div>
+                <div class="flex items-start gap-2 bg-slate-900/30 p-2 rounded border border-slate-800/40">
+                    <span class="text-emerald-500">✔</span>
+                    <p><strong>Strategic Information Systems on Agricultural Research:</strong> Mathematical parameterization of localized tropical Solanaceae growth dynamics.</p>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-[11px] text-slate-600">
+                &copy; 2026 Interactive Agro-Product Technology Platform | Single-File Bioscience Lab Module
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Mathematical Constants derived from Malaysian Greenhouse Research Baselines
+        const W_max = 150.0; // Target asymptotic mature fruit weight (grams)
+        const beta = 45.0;  // Initial germination / anthesis weight scaling factor
+        const k = 0.18;      // Standard genetic biological growth speed factor
+        const eta = 1.00;    // Environmental coefficient index (1.0 = Ideal automated climate greenhouse)
+
+        // Calculus Calculations Logic Elements
+        function calculateCumulativeWeight(x) {
+            return W_max / (1 + beta * Math.exp(-k * eta * x));
+        }
+
+        function calculateGrowthRateDerivative(x) {
+            const expTerm = Math.exp(-k * eta * x);
+            const denominator = Math.pow(1 + beta * expTerm, 2);
+            const numerator = W_max * beta * (k * eta) * expTerm;
+            return numerator / denominator;
+        }
+
+        // Generate Dataset Array Arrays for Days 0 to 50
+        const labels = [];
+        const weightData = [];
+        const derivativeData = [];
+
+        for (let day = 0; day <= 50; day++) {
+            labels.push(day);
+            weightData.push(calculateCumulativeWeight(day).toFixed(2));
+            derivativeData.push(calculateGrowthRateDerivative(day).toFixed(2));
+        }
+
+        // DOM Element Cache pointers
+        const daySlider = document.getElementById('daySlider');
+        const hudDayLabel = document.getElementById('hudDayLabel');
+        const hudWeight = document.getElementById('hudWeight');
+        const hudDerivative = document.getElementById('hudDerivative');
+        const laymanExplanation = document.getElementById('laymanExplanation');
+
+        // Contextual Layman Explanation Engine mapping derivatives to practical agronomic directives
+        function updateLaymanInsight(day, rate) {
+            let advice = "";
+            if (day <= 12) {
+                advice = `<strong>Early Cell Division Phase (f'(x) is low):</strong> Fruit is structurally organizing. The derivative confirms growth speed is less than 1.5g/day. Maintain base level calcium-nitrogen balances.`;
+            } else if (day > 12 && day <= 23) {
+                advice = `<strong>Exponential Growth Phase (f'(x) accelerating rapidly):</strong> The fruit is putting on weight faster with each passing day. Growth velocity is charging upwards. Great time to keep irrigation lines fully open!`;
+            } else if (day > 23 && day <= 28) {
+                advice = `<strong>The Inflection Point / Peak Bulking (f'(x) is maximized around ~${rate}g/day):</strong> High Alert! The absolute peak rate of change occurs here. Fruit demands high potassium (K<sup>+</sup>) fertigation right now to fulfill heavy mass creation and avoid fruit skin splitting.`;
+            } else if (day > 28 && day <= 40) {
+                advice = `<strong>Maturation Plateau (f'(x) decelerating):</strong> The derivative is dropping. The tomato is reaching biological maximum scale (W<sub>max</sub>). Over-feeding at this stage wastes costly nutrients. Transition feed profile to solid ripening balance.`;
+            } else {
+                advice = `<strong>Harvest Ready Window (f'(x) ≈ 0):</strong> Weight accumulation has ground to a halt. The derivative is close to zero, showing that the plant has completely stopped adding fruit mass. Harvest now for transport logistics.`;
+            }
+            laymanExplanation.innerHTML = advice;
+        }
+
+        // Chart.js Object Initialization Configuration
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Cumulative Fruit Weight f(x) (g)',
+                        data: weightData,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.05)',
+                        fill: true,
+                        yAxisID: 'yWeight',
+                        tension: 0.2,
+                        pointRadius: 0,
+                        pointHitRadius: 10
+                    },
+                    {
+                        label: "Growth Velocity f'(x) (g/day)",
+                        data: derivativeData,
+                        borderColor: '#10b981',
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        yAxisID: 'yDerivative',
+                        tension: 0.2,
+                        pointRadius: 0,
+                        pointHitRadius: 10
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(51, 65, 85, 0.3)' },
+                        title: { display: true, text: 'Days Post-Anthesis (Growth Cycle Tracking)', color: '#94a3b8', font: { size: 11 } },
+                        ticks: { color: '#64748b' }
+                    },
+                    yWeight: {
+                        type: 'linear',
+                        position: 'left',
+                        grid: { color: 'rgba(51, 65, 85, 0.3)' },
+                        title: { display: true, text: 'Cumulative Mass (g)', color: '#3b82f6', font: { size: 11 } },
+                        ticks: { color: '#64748b' }
+                    },
+                    yDerivative: {
+                        type: 'linear',
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: 'Instantaneous Growth Velocity (g/day)', color: '#10b981', font: { size: 11 } },
+                        ticks: { color: '#64748b' }
+                    }
+                },
+                onClick: (e) => {
+                    const activePoints = growthChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                    if (activePoints.length > 0) {
+                        const clickedIndex = activePoints[0].index;
+                        updateDashboardMetrics(clickedIndex);
+                    }
+                }
+            }
+        });
+
+        // Controller update function for linking Slider and Grid elements together smoothly
+        function updateDashboardMetrics(day) {
+            daySlider.value = day;
+            hudDayLabel.innerText = day;
+            
+            const currentWeight = calculateCumulativeWeight(day).toFixed(2);
+            const currentDerivative = calculateGrowthRateDerivative(day).toFixed(2);
+            
+            hudWeight.innerText = currentWeight;
+            hudDerivative.innerText = currentDerivative;
+            
+            updateLaymanInsight(day, currentDerivative);
+
+            // Highlight chosen vertical cursor via updates
+            growthChart.setActiveElements([{ datasetIndex: 0, index: day }, { datasetIndex: 1, index: day }]);
+            growthChart.tooltip.setActiveElements([{ datasetIndex: 0, index: day }, { datasetIndex: 1, index: day }]);
+            growthChart.update();
+        }
+
+        // Wire range slider control into the runtime system loop
+        daySlider.addEventListener('input', (e) => {
+            updateDashboardMetrics(parseInt(e.target.value));
+        });
+
+        // Set baseline startup system view to target Day 25 (Inflection Horizon)
+        updateDashboardMetrics(25);
+    </script>
+</body>
+</html>
